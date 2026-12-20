@@ -22,8 +22,12 @@
             <div id="board"></div>
             <div id="moves">Zetten: 0</div>
             <div class="controls">
-                <button id="undoBtn" class="control-btn" disabled>Ongedaan maken</button>
-                <button id="shuffleBtn" class="control-btn">Opnieuw schudden</button>
+                <button id="undoBtn" class="control-btn" disabled aria-label="Ongedaan maken" title="Ongedaan maken">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                </button>
+                <button id="shuffleBtn" class="control-btn" aria-label="Opnieuw schudden" title="Opnieuw schudden">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+                </button>
             </div>
             <button id="easyBtn" class="easy-btn">Ik heb hier geen tijd voor</button>
         </div>

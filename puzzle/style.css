@@ -92,19 +92,34 @@ body {
 
 .controls {
     display: flex;
-    gap: 12px;
+    justify-content: center;
+    gap: 16px;
 }
 
 .control-btn {
-    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
     border: none;
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 1rem;
+    border-radius: 50%;
+    padding: 0;
+    touch-action: manipulation;
     background: #1d2671;
     color: #fff;
     cursor: pointer;
     transition: background 0.2s, transform 0.1s;
+}
+
+.control-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .control-btn:hover {
