@@ -1,6 +1,58 @@
 {
-  "01/01/2000": {
-    "photo": "sample.svg",
+  "01/01/2027": {
+    "photo": "day1.jpg",
     "giftNumber": 1
+  },
+  "03/01/2027": {
+    "photo": "day2.jfif",
+    "giftNumber": 2
+  },
+  "05/01/2027": {
+    "photo": "day3.jpg",
+    "giftNumber": 3
+  },
+  "07/01/2027": {
+    "photo": "day4.jpg",
+    "giftNumber": 4
+  },
+  "09/01/2027": {
+    "photo": "day5.jpg",
+    "giftNumber": 5
+  },
+  "11/01/2027": {
+    "photo": "day6.jpg",
+    "giftNumber": 6
+  },
+  "13/01/2027": {
+    "photo": "day7.jpg",
+    "giftNumber": 7
+  },
+  "15/01/2027": {
+    "photo": "day8.jfif",
+    "giftNumber": 8
+  },
+  "17/01/2027": {
+    "photo": "day9.jfif",
+    "giftNumber": 9
+  },
+  "19/01/2027": {
+    "photo": "day10.jpg",
+    "giftNumber": 10
+  },
+  "21/01/2027": {
+    "photo": "day11.jpg",
+    "giftNumber": 11
+  },
+  "23/01/2027": {
+    "photo": "day12.jpg",
+    "giftNumber": 12
+  },
+  "25/01/2027": {
+    "photo": "day13.jfif",
+    "giftNumber": 13
+  },
+  "27/01/2027": {
+    "photo": "day14.jpg",
+    "giftNumber": 14
   }
 }

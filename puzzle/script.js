@@ -41,7 +41,7 @@ function startPuzzle(puzzle, src, ratio) {
     $("#game").prop("hidden", false);
     const boardEl = $("#board").css({
         "aspect-ratio": String(ratio),
-        "width": `min(100%, calc(70vh * ${ratio}))`
+        "width": `min(100%, calc(60vh * ${ratio}))`
     }).empty();
     pieces = [];
     for (let p = 0; p <= B.GAP; p++) {
@@ -122,6 +122,6 @@ function showNoGift() {
     card.empty();
     card.append(`
         <h1 id="statusText">Helaas, geen cadeautje vandaag!</h1>
-        <img class="shame" src="shame.png" alt="Helaas">
+        <img class="shame" src="shame.jfif" alt="Helaas">
     `);
 }
