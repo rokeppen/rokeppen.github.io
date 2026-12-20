@@ -3,7 +3,7 @@ $(document).ready(function () {
 });
 
 const B = window.PuzzleBoard;
-let board, undoStack, moves, pieces, solvedAlready, giftNumber;
+let board, undoStack, moves, pieces, solvedAlready, giftNumber, photoSrc, size;
 
 function getTodayPuzzle() {
     fetch("puzzles.json").then(r => r.json())
@@ -42,34 +42,53 @@ function startPuzzle(puzzle, src, ratio) {
     const boardEl = $("#board").css({
         "aspect-ratio": String(ratio),
         "width": `min(100%, calc(60vh * ${ratio}))`
-    }).empty();
+    });
+    $("#undoBtn").off("click").on("click", undo);
+    $("#shuffleBtn").off("click").on("click", rescramble);
+    $("#easyBtn").off("click").on("click", makeEasy);
+    solvedAlready = false;
+    giftNumber = puzzle.giftNumber;
+    photoSrc = src;
+    setSize(B.SIZE);
+}
+
+function setSize(newSize) {
+    size = newSize;
+    const gap = size * size - 1;
+    const step = 100 / (size - 1);
+    const boardEl = $("#board").empty();
     pieces = [];
-    for (let p = 0; p <= B.GAP; p++) {
+    for (let p = 0; p <= gap; p++) {
         const piece = $('<div class="piece"></div>').css({
-            "background-image": `url("${src}")`,
-            "background-position": `${(p % B.SIZE) * 50}% ${Math.floor(p / B.SIZE) * 50}%`
+            "width": `${100 / size}%`,
+            "height": `${100 / size}%`,
+            "background-image": `url("${photoSrc}")`,
+            "background-size": `${size * 100}% ${size * 100}%`,
+            "background-position": `${(p % size) * step}% ${Math.floor(p / size) * step}%`
         });
-        if (p === B.GAP) piece.addClass("gap-piece");
+        if (p === gap) piece.addClass("gap-piece");
         piece.on("click", () => tap(p));
         boardEl.append(piece);
         pieces.push(piece);
     }
-    $("#undoBtn").off("click").on("click", undo);
-    $("#shuffleBtn").off("click").on("click", rescramble);
-    solvedAlready = false;
-    giftNumber = puzzle.giftNumber;
     rescramble();
 }
 
+function makeEasy() {
+    if (solvedAlready) return;
+    $("#easyBtn").remove();
+    setSize(2);
+}
+
 function rescramble() {
-    board = B.scramble();
+    board = B.scramble(Math.random, 300, size);
     undoStack = [];
     moves = 0;
     render();
 }
 
 function tap(piece) {
-    if (solvedAlready || piece === B.GAP) return;
+    if (solvedAlready || piece === size * size - 1) return;
     const pos = board.indexOf(piece);
     if (!B.canMove(board, pos)) return;
     undoStack.push(board);
@@ -89,8 +108,8 @@ function undo() {
 function render() {
     board.forEach((piece, pos) => {
         pieces[piece].css({
-            left: `${(pos % B.SIZE) * 100 / B.SIZE}%`,
-            top: `${Math.floor(pos / B.SIZE) * 100 / B.SIZE}%`
+            left: `${(pos % size) * 100 / size}%`,
+            top: `${Math.floor(pos / size) * 100 / size}%`
         });
     });
     $("#moves").text(`Zetten: ${moves}`);
@@ -99,9 +118,9 @@ function render() {
 
 function win() {
     solvedAlready = true;
-    $(".controls").remove();
+    $(".controls, #easyBtn").remove();
     $("#board").addClass("solved");
-    pieces[B.GAP].addClass("revealed");
+    pieces[size * size - 1].addClass("revealed");
     setTimeout(() => {
         $("#game").append(`
             <div class="answer-message">
