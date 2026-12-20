@@ -56,11 +56,6 @@ body {
     object-fit: contain;
 }
 
-.project-emoji {
-    font-size: 40px;
-    line-height: 48px;
-}
-
 .project-name {
     font-size: 1.2rem;
     font-weight: bold;
