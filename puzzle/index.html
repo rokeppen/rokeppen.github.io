@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzel van de dag</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="puzzle.svg">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="board.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+<div class="app">
+    <div class="banner">
+        <img src="puzzle.svg" alt="Puzzle Icon" class="banner-icon">
+        <h2 class="banner-title">Puzzel van de dag</h2>
+    </div>
+    <div class="card">
+        <h1 id="statusText">Loading...</h1>
+        <div id="game" hidden>
+            <div id="board"></div>
+            <div id="moves">Zetten: 0</div>
+            <div class="controls">
+                <button id="undoBtn" class="control-btn" disabled>Ongedaan maken</button>
+                <button id="shuffleBtn" class="control-btn">Opnieuw schudden</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
